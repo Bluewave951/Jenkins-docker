@@ -1,8 +1,8 @@
 //scripted
 //Declarative 
     pipeline {
-		agent any
-		//agent { docker { image 'maven:3.8.1' } }	
+		//agent any
+		agent { docker { image 'maven:3.8.1-jdk-8' } }	
 		//agent { docker { image 'node:14' } }
 		environment {
 			dockerHome = tool 'myDocker'
