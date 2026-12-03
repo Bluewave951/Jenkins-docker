@@ -23,26 +23,21 @@
 					echo "BUILD_URL - $env.BUILD_URL"
 				}
 			}
+			stage('Compile'){
+				steps{
+					sh "mvn clean compile"
+				}
+			}
 			stage('Test'){
 				steps{
-					echo "Test"
+					sh "mvn Test"
 				}
 			}
 			stage('Integration Test'){
 				steps{
-					echo "Integration Test"
+					sh "mvn failsafe:integration-test failsafe:verify"
 				}
 			}
 		} 
-		post { 
-		    always {
-			  echo 'Im awesome I run always'
-			}
-			success {
-			  echo 'I run when you are successfull'
-			}
-			failure {
-			  echo 'I run when you fail'
-			}
-		} 
+	
 	}
